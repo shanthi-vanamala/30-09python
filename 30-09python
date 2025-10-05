@@ -1,0 +1,31 @@
+
+#Binary Search using Recursion
+def binary_search(arr, low, high, target):
+    if low > high:
+        return -1  
+    mid = (low + high) // 2
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] > target:
+        return binary_search(arr, low, mid - 1, target)
+    else:
+        return binary_search(arr, mid + 1, high, target)
+arr = [2, 4, 6, 8, 10, 12, 14, 16]
+target = int(input("Enter the element to search: "))
+result = binary_search(arr, 0, len(arr) - 1, target)
+if result != -1:
+    print(f"Element found at index {result}")
+else:
+    print("Element not found")
+
+
+#Find Maximum Element in a List using Recursion
+def find_max(lst, n):
+    if n == 1:
+        return lst[0]
+    return max(lst[n - 1], find_max(lst, n - 1))
+lst = [5, 8, 2, 9, 1, 7]
+print("Maximum element in the list is:", find_max(lst, len(lst)))
+
+
+
